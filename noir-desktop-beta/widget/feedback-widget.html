@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noir Desktop - Beta Feedback</title>
+  <style>
+    :root {
+      --noir-bg: #0a0a0a;
+      --noir-surface: #141414;
+      --noir-surface-2: #1e1e1e;
+      --noir-border: #2a2a2a;
+      --noir-text: #e0e0e0;
+      --noir-text-muted: #808080;
+      --noir-accent: #6366f1;
+      --noir-accent-hover: #818cf8;
+      --noir-success: #22c55e;
+      --noir-warning: #f59e0b;
+      --noir-error: #ef4444;
+      --noir-radius: 8px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      background: var(--noir-bg);
+      color: var(--noir-text);
+      min-height: 100vh;
+    }
+
+    .feedback-container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .feedback-header .logo {
+      width: 32px;
+      height: 32px;
+      background: var(--noir-accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .feedback-header h1 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .feedback-header .beta-badge {
+      background: var(--noir-accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Category selector */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .category-btn {
+      background: var(--noir-surface);
+      border: 1px solid var(--noir-border);
+      border-radius: var(--noir-radius);
+      padding: 12px 8px;
+      color: var(--noir-text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      font-size: 13px;
+    }
+
+    .category-btn:hover {
+      border-color: var(--noir-accent);
+      color: var(--noir-text);
+    }
+
+    .category-btn.active {
+      background: var(--noir-accent);
+      border-color: var(--noir-accent);
+      color: #fff;
+    }
+
+    .category-btn .icon {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--noir-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--noir-surface);
+      border: 1px solid var(--noir-border);
+      border-radius: var(--noir-radius);
+      padding: 10px 12px;
+      color: var(--noir-text);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--noir-accent);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23808080' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+
+    /* Severity */
+    .severity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .severity-btn {
+      background: var(--noir-surface);
+      border: 1px solid var(--noir-border);
+      border-radius: 6px;
+      padding: 8px 4px;
+      color: var(--noir-text-muted);
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .severity-btn:hover { border-color: var(--noir-text-muted); }
+    .severity-btn.active.low { background: #164e2e; border-color: var(--noir-success); color: var(--noir-success); }
+    .severity-btn.active.medium { background: #422006; border-color: var(--noir-warning); color: var(--noir-warning); }
+    .severity-btn.active.high { background: #7f1d1d; border-color: #f87171; color: #f87171; }
+    .severity-btn.active.critical { background: #450a0a; border-color: var(--noir-error); color: var(--noir-error); }
+
+    /* Screenshot */
+    .screenshot-zone {
+      border: 2px dashed var(--noir-border);
+      border-radius: var(--noir-radius);
+      padding: 20px;
+      text-align: center;
+      color: var(--noir-text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 13px;
+    }
+
+    .screenshot-zone:hover {
+      border-color: var(--noir-accent);
+      color: var(--noir-text);
+    }
+
+    .screenshot-zone.has-file {
+      border-color: var(--noir-success);
+      color: var(--noir-success);
+      border-style: solid;
+    }
+
+    .screenshot-zone input { display: none; }
+
+    /* System info toggle */
+    .sysinfo-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--noir-surface);
+      border: 1px solid var(--noir-border);
+      border-radius: var(--noir-radius);
+      padding: 12px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .sysinfo-toggle .label {
+      font-size: 13px;
+    }
+
+    .sysinfo-toggle .sublabel {
+      font-size: 11px;
+      color: var(--noir-text-muted);
+    }
+
+    .toggle-switch {
+      width: 36px;
+      height: 20px;
+      background: var(--noir-border);
+      border-radius: 99px;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-switch.on { background: var(--noir-accent); }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch.on::after { transform: translateX(16px); }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%;
+      background: var(--noir-accent);
+      border: none;
+      border-radius: var(--noir-radius);
+      padding: 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .submit-btn:hover { background: var(--noir-accent-hover); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Success state */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .success-screen .checkmark {
+      width: 64px;
+      height: 64px;
+      background: var(--noir-success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 28px;
+    }
+
+    .success-screen h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .success-screen p {
+      color: var(--noir-text-muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .success-screen button {
+      background: var(--noir-surface);
+      border: 1px solid var(--noir-border);
+      border-radius: var(--noir-radius);
+      padding: 10px 24px;
+      color: var(--noir-text);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Loading */
+    .submit-btn .spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .submit-btn.loading .spinner { display: block; }
+    .submit-btn.loading .btn-text { display: none; }
+  </style>
+</head>
+<body>
+  <div class="feedback-container">
+    <div class="feedback-header">
+      <div class="logo">N</div>
+      <h1>Feedback</h1>
+      <span class="beta-badge">Beta</span>
+    </div>
+
+    <!-- Feedback Form -->
+    <form id="feedbackForm">
+      <!-- Category -->
+      <div class="form-group">
+        <label>Type de feedback</label>
+        <div class="category-grid">
+          <button type="button" class="category-btn" data-category="bug">
+            <span class="icon">&#x1f41b;</span> Bug
+          </button>
+          <button type="button" class="category-btn" data-category="feature">
+            <span class="icon">&#x2728;</span> Feature
+          </button>
+          <button type="button" class="category-btn" data-category="ux">
+            <span class="icon">&#x1f3a8;</span> UX / Design
+          </button>
+          <button type="button" class="category-btn" data-category="performance">
+            <span class="icon">&#x26a1;</span> Perf
+          </button>
+          <button type="button" class="category-btn" data-category="crash">
+            <span class="icon">&#x1f4a5;</span> Crash
+          </button>
+          <button type="button" class="category-btn" data-category="other">
+            <span class="icon">&#x1f4ac;</span> Autre
+          </button>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div class="form-group">
+        <label for="title">Titre</label>
+        <input type="text" id="title" placeholder="R&eacute;sum&eacute; court du probl&egrave;me ou de la suggestion" required>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="D&eacute;cris ce qui s'est pass&eacute;, ce que tu attendais, et les &eacute;tapes pour reproduire..." required></textarea>
+      </div>
+
+      <!-- Severity (shown for bugs/crashes) -->
+      <div class="form-group" id="severityGroup" style="display: none;">
+        <label>S&eacute;v&eacute;rit&eacute;</label>
+        <div class="severity-grid">
+          <button type="button" class="severity-btn low" data-severity="low">Faible</button>
+          <button type="button" class="severity-btn medium" data-severity="medium">Moyen</button>
+          <button type="button" class="severity-btn high" data-severity="high">&Eacute;lev&eacute;</button>
+          <button type="button" class="severity-btn critical" data-severity="critical">Critique</button>
+        </div>
+      </div>
+
+      <!-- Screenshot -->
+      <div class="form-group">
+        <label>Capture d'&eacute;cran (optionnel)</label>
+        <div class="screenshot-zone" id="screenshotZone">
+          <input type="file" id="screenshotInput" accept="image/*">
+          <span id="screenshotLabel">Clique ou glisse une image ici</span>
+        </div>
+      </div>
+
+      <!-- System info -->
+      <div class="sysinfo-toggle" id="sysinfoToggle">
+        <div>
+          <div class="label">Inclure les infos syst&egrave;me</div>
+          <div class="sublabel">OS, version de Noir, m&eacute;moire, r&eacute;solution</div>
+        </div>
+        <div class="toggle-switch on" id="toggleSwitch"></div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="btn-text">Envoyer le feedback</span>
+        <div class="spinner"></div>
+      </button>
+    </form>
+
+    <!-- Success -->
+    <div class="success-screen" id="successScreen">
+      <div class="checkmark">&#x2713;</div>
+      <h2>Merci pour ton retour !</h2>
+      <p>Ton feedback a &eacute;t&eacute; envoy&eacute; &agrave; l'&eacute;quipe Noir.<br>Tu peux suivre son statut dans le dashboard.</p>
+      <button onclick="resetForm()">Envoyer un autre feedback</button>
+    </div>
+  </div>
+
+  <script>
+    // State
+    const state = {
+      category: null,
+      severity: null,
+      includeSysInfo: true,
+      screenshot: null
+    };
+
+    // Category selection
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.category = btn.dataset.category;
+
+        const severityGroup = document.getElementById('severityGroup');
+        severityGroup.style.display = ['bug', 'crash', 'performance'].includes(state.category)
+          ? 'block' : 'none';
+      });
+    });
+
+    // Severity selection
+    document.querySelectorAll('.severity-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.severity = btn.dataset.severity;
+      });
+    });
+
+    // Screenshot
+    const screenshotZone = document.getElementById('screenshotZone');
+    const screenshotInput = document.getElementById('screenshotInput');
+    const screenshotLabel = document.getElementById('screenshotLabel');
+
+    screenshotZone.addEventListener('click', () => screenshotInput.click());
+    screenshotZone.addEventListener('dragover', e => { e.preventDefault(); });
+    screenshotZone.addEventListener('drop', e => {
+      e.preventDefault();
+      if (e.dataTransfer.files.length) handleScreenshot(e.dataTransfer.files[0]);
+    });
+    screenshotInput.addEventListener('change', e => {
+      if (e.target.files.length) handleScreenshot(e.target.files[0]);
+    });
+
+    function handleScreenshot(file) {
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.screenshot = reader.result;
+        screenshotZone.classList.add('has-file');
+        screenshotLabel.textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // System info toggle
+    document.getElementById('sysinfoToggle').addEventListener('click', () => {
+      state.includeSysInfo = !state.includeSysInfo;
+      document.getElementById('toggleSwitch').classList.toggle('on', state.includeSysInfo);
+    });
+
+    // Submit
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!state.category) {
+        alert('Choisis un type de feedback');
+        return;
+      }
+
+      const title = document.getElementById('title').value.trim();
+      const description = document.getElementById('description').value.trim();
+
+      if (!title || !description) return;
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+
+      const payload = {
+        category: state.category,
+        title,
+        description,
+        severity: state.severity,
+        screenshot: state.screenshot,
+        includeSysInfo: state.includeSysInfo
+      };
+
+      try {
+        // Tauri invoke: calls the Rust backend
+        if (window.__TAURI__) {
+          await window.__TAURI__.core.invoke('submit_feedback', { feedback: payload });
+        } else {
+          // Fallback for development/preview: log to console
+          console.log('[Feedback Preview]', payload);
+          await new Promise(r => setTimeout(r, 800));
+        }
+
+        document.getElementById('feedbackForm').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'block';
+      } catch (err) {
+        console.error('Feedback submission failed:', err);
+        alert('Erreur lors de l\'envoi. Veuillez r\u00e9essayer.');
+      } finally {
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+      }
+    });
+
+    function resetForm() {
+      document.getElementById('feedbackForm').reset();
+      document.getElementById('feedbackForm').style.display = 'block';
+      document.getElementById('successScreen').style.display = 'none';
+      document.querySelectorAll('.category-btn, .severity-btn').forEach(b => b.classList.remove('active'));
+      screenshotZone.classList.remove('has-file');
+      screenshotLabel.textContent = 'Clique ou glisse une image ici';
+      state.category = null;
+      state.severity = null;
+      state.screenshot = null;
+      state.includeSysInfo = true;
+      document.getElementById('toggleSwitch').classList.add('on');
+      document.getElementById('severityGroup').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
