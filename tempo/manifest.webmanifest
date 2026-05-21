@@ -1,0 +1,14 @@
+{
+  "name": "Tempo Demain",
+  "short_name": "Tempo",
+  "description": "Couleur EDF Tempo d'aujourd'hui et de demain pour anticiper votre consommation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5E6DA",
+  "theme_color": "#C8102E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

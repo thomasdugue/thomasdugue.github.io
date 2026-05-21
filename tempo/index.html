@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo Demain &mdash; Couleur EDF Tempo</title>
+    <meta name="description" content="Couleur EDF Tempo d'aujourd'hui et de demain pour anticiper votre consommation électrique.">
+    <meta name="theme-color" content="#C8102E">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-inner">
+            <span class="topbar-date" id="topbar-date"></span>
+            <span class="topbar-edition">Donn&eacute;es API Couleur Tempo</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <h1 class="masthead">Tempo Demain</h1>
+            <p class="masthead-sub">Anticipez votre consommation &eacute;lectrique</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="notif-banner" class="notif-banner hidden">
+                <span id="notif-banner-text">Recevez la couleur de demain d&egrave;s sa publication (vers 11h).</span>
+                <button id="notif-enable-btn" class="btn-primary">Activer les notifications</button>
+            </div>
+
+            <section class="cards-grid">
+                <article class="day-card" id="card-today">
+                    <span class="day-label">Aujourd'hui</span>
+                    <div class="pastille pastille-loading" id="today-pastille">
+                        <span class="pastille-text">&hellip;</span>
+                    </div>
+                    <p class="day-name" id="today-name">Chargement&hellip;</p>
+                    <p class="day-advice" id="today-advice"></p>
+                </article>
+
+                <article class="day-card day-card-feature" id="card-tomorrow">
+                    <span class="day-label">Demain</span>
+                    <div class="pastille pastille-loading" id="tomorrow-pastille">
+                        <span class="pastille-text">&hellip;</span>
+                    </div>
+                    <p class="day-name" id="tomorrow-name">Chargement&hellip;</p>
+                    <p class="day-advice" id="tomorrow-advice"></p>
+                </article>
+            </section>
+
+            <section class="strip-section">
+                <h2 class="section-title">7 derniers jours</h2>
+                <div class="strip" id="strip-week"></div>
+            </section>
+
+            <section class="stats-section">
+                <h2 class="section-title">Quota restant <span class="season" id="season-label"></span></h2>
+                <div class="stats" id="stats-row">
+                    <div class="stat">
+                        <span class="stat-dot stat-dot-blue"></span>
+                        <span class="stat-value" id="stat-blue">&hellip;</span>
+                        <span class="stat-name">bleus</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-dot stat-dot-white"></span>
+                        <span class="stat-value" id="stat-white">&hellip;</span>
+                        <span class="stat-name">blancs</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-dot stat-dot-red"></span>
+                        <span class="stat-value" id="stat-red">&hellip;</span>
+                        <span class="stat-name">rouges</span>
+                    </div>
+                </div>
+                <p class="stats-note">Sur les quotas annuels EDF&nbsp;: 300 bleus, 43 blancs, 22 rouges.</p>
+            </section>
+
+            <section class="legend-section">
+                <h2 class="section-title">Comprendre les couleurs</h2>
+                <ul class="legend">
+                    <li><span class="pastille-mini pastille-blue"></span><strong>Bleu</strong>&nbsp;&mdash; tarif le plus bas, consommez librement.</li>
+                    <li><span class="pastille-mini pastille-white"></span><strong>Blanc</strong>&nbsp;&mdash; tarif interm&eacute;diaire, prudence aux heures pleines.</li>
+                    <li><span class="pastille-mini pastille-red"></span><strong>Rouge</strong>&nbsp;&mdash; tarif tr&egrave;s &eacute;lev&eacute; de 06h &agrave; 22h, &eacute;vitez chauffage et gros &eacute;lectrom&eacute;nager.</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>Source</h4>
+                <p>Donn&eacute;es <a href="https://www.api-couleur-tempo.fr/" target="_blank" rel="noopener">api-couleur-tempo.fr</a>. Tempo est une option tarifaire EDF.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Note</h4>
+                <p>La couleur de demain est publi&eacute;e chaque jour vers 11h (heure de Paris).</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/notify.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
